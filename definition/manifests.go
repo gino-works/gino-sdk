@@ -26,6 +26,22 @@ type Manifests struct {
 
 // Dump writes all the manifests out to path.
 func (m Manifests) Dump(path string) error { //nolint: gocyclo,gocognit
+	for _, cluster := range m.Clusters { //nolint: gocritic
+		b, err := yaml.Marshal(cluster)
+		if err != nil {
+			return fmt.Errorf("marshaling cluster %q: %w", cluster.Name, err)
+		}
+
+		err = os.WriteFile(
+			fmt.Sprintf("%s/0_cluster_%s.yaml", path, cluster.Name),
+			b,
+			0o600, //nolint: mnd
+		)
+		if err != nil {
+			return fmt.Errorf("writing cluster %q: %w", cluster.Name, err)
+		}
+	}
+
 	for _, platform := range m.Platforms { //nolint: gocritic
 		b, err := yaml.Marshal(platform)
 		if err != nil {
@@ -33,7 +49,7 @@ func (m Manifests) Dump(path string) error { //nolint: gocyclo,gocognit
 		}
 
 		err = os.WriteFile(
-			fmt.Sprintf("%s/platform_%s.yaml", path, platform.Name),
+			fmt.Sprintf("%s/10_platform_%s.yaml", path, platform.Name),
 			b,
 			0o600, //nolint: mnd
 		)
@@ -49,28 +65,12 @@ func (m Manifests) Dump(path string) error { //nolint: gocyclo,gocognit
 		}
 
 		err = os.WriteFile(
-			fmt.Sprintf("%s/model_%s.yaml", path, model.Name),
+			fmt.Sprintf("%s/20_model_%s.yaml", path, model.Name),
 			b,
 			0o600, //nolint: mnd
 		)
 		if err != nil {
 			return fmt.Errorf("writing model %q: %w", model.Name, err)
-		}
-	}
-
-	for _, cluster := range m.Clusters { //nolint: gocritic
-		b, err := yaml.Marshal(cluster)
-		if err != nil {
-			return fmt.Errorf("marshaling cluster %q: %w", cluster.Name, err)
-		}
-
-		err = os.WriteFile(
-			fmt.Sprintf("%s/cluster_%s.yaml", path, cluster.Name),
-			b,
-			0o600, //nolint: mnd
-		)
-		if err != nil {
-			return fmt.Errorf("writing cluster %q: %w", cluster.Name, err)
 		}
 	}
 
@@ -81,12 +81,28 @@ func (m Manifests) Dump(path string) error { //nolint: gocyclo,gocognit
 		}
 
 		err = os.WriteFile(
-			fmt.Sprintf("%s/location_%s.yaml", path, location.Name),
+			fmt.Sprintf("%s/30_location_%s.yaml", path, location.Name),
 			b,
 			0o600, //nolint: mnd
 		)
 		if err != nil {
 			return fmt.Errorf("writing location %q: %w", location.Name, err)
+		}
+	}
+
+	for _, endpointGroup := range m.EndpointGroups { //nolint: gocritic
+		b, err := yaml.Marshal(endpointGroup)
+		if err != nil {
+			return fmt.Errorf("marshaling endpoint group %q: %w", endpointGroup.Name, err)
+		}
+
+		err = os.WriteFile(
+			fmt.Sprintf("%s/40_endpointgroup_%s.yaml", path, endpointGroup.Name),
+			b,
+			0o600, //nolint: mnd
+		)
+		if err != nil {
+			return fmt.Errorf("writing endpoint group %q: %w", endpointGroup.Name, err)
 		}
 	}
 
@@ -97,7 +113,7 @@ func (m Manifests) Dump(path string) error { //nolint: gocyclo,gocognit
 		}
 
 		err = os.WriteFile(
-			fmt.Sprintf("%s/endpoint_%s_%s.yaml", path, endpoint.Namespace, endpoint.Name),
+			fmt.Sprintf("%s/50_endpoint_%s_%s.yaml", path, endpoint.Namespace, endpoint.Name),
 			b,
 			0o600, //nolint: mnd
 		)
@@ -111,22 +127,6 @@ func (m Manifests) Dump(path string) error { //nolint: gocyclo,gocognit
 		}
 	}
 
-	for _, endpointGroup := range m.EndpointGroups { //nolint: gocritic
-		b, err := yaml.Marshal(endpointGroup)
-		if err != nil {
-			return fmt.Errorf("marshaling endpoint group %q: %w", endpointGroup.Name, err)
-		}
-
-		err = os.WriteFile(
-			fmt.Sprintf("%s/endpointgroup_%s.yaml", path, endpointGroup.Name),
-			b,
-			0o600, //nolint: mnd
-		)
-		if err != nil {
-			return fmt.Errorf("writing endpoint group %q: %w", endpointGroup.Name, err)
-		}
-	}
-
 	for _, pipeline := range m.Pipelines { //nolint: gocritic
 		b, err := yaml.Marshal(pipeline)
 		if err != nil {
@@ -134,7 +134,7 @@ func (m Manifests) Dump(path string) error { //nolint: gocyclo,gocognit
 		}
 
 		err = os.WriteFile(
-			fmt.Sprintf("%s/pipeline_%s.yaml", path, pipeline.Name),
+			fmt.Sprintf("%s/60_pipeline_%s.yaml", path, pipeline.Name),
 			b,
 			0o600, //nolint: mnd
 		)
