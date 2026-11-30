@@ -27,7 +27,7 @@ type Model struct {
 	apimachineryapismetav1.ObjectMeta `json:"metadata,omitempty"`
 
 	Spec   ModelSpec   `json:"spec"`
-	Status ModelStatus `json:"status,omitempty"`
+	Status ModelStatus `json:"status,omitzero"`
 }
 
 // ModelList is the list type for Models.

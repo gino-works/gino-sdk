@@ -19,7 +19,7 @@ type Endpoint struct {
 	apimachineryapismetav1.ObjectMeta `json:"metadata,omitempty"`
 
 	Spec   EndpointSpec   `json:"spec"`
-	Status EndpointStatus `json:"status,omitempty"`
+	Status EndpointStatus `json:"status,omitzero"`
 }
 
 // EndpointList is the list type for Endpoints.

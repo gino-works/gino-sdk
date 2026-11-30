@@ -27,7 +27,7 @@ type Cluster struct {
 	apimachineryapismetav1.ObjectMeta `json:"metadata,omitempty"`
 
 	Spec   ClusterSpec   `json:"spec"`
-	Status ClusterStatus `json:"status,omitempty"`
+	Status ClusterStatus `json:"status,omitzero"`
 }
 
 // ClusterList is the list type for Clusters.

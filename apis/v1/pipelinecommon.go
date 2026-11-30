@@ -29,10 +29,10 @@ type WorkerSpec struct {
 	// Image is the override image to set on this worker, defaulted to whatever the controller was
 	// deployed w/ for this otherwise.
 	// +optional
-	Image Image `json:"image,omitempty"`
+	Image Image `json:"image,omitzero"`
 	// Resources define standard k8s resources for the worker.
 	// +optional
-	Resources k8scorev1.ResourceRequirements `json:"resources,omitempty"`
+	Resources k8scorev1.ResourceRequirements `json:"resources,omitzero"`
 }
 
 // Merge returns i with every set field of over laid on top.

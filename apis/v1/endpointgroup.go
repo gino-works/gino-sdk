@@ -12,7 +12,7 @@ type EndpointGroup struct {
 	apimachineryapismetav1.ObjectMeta `json:"metadata,omitempty"`
 
 	Spec   EndpointGroupSpec   `json:"spec"`
-	Status EndpointGroupStatus `json:"status,omitempty"`
+	Status EndpointGroupStatus `json:"status,omitzero"`
 }
 
 // EndpointGroupList is the list type for EndpointGroups.
@@ -30,7 +30,7 @@ type EndpointGroupSpec struct {
 
 	// Selector picks the Endpoints this group's template is applied to. Empty selects nothing.
 	// +optional
-	Selector TargetSelector `json:"selector,omitempty"`
+	Selector TargetSelector `json:"selector,omitzero"`
 
 	// Weight is used to decide order of resolution for group data onto endpoints. Higher wins.
 	// +kubebuilder:validation:Minimum=0

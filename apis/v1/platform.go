@@ -13,7 +13,7 @@ type Platform struct {
 	apimachineryapismetav1.ObjectMeta `json:"metadata,omitempty"`
 
 	Spec   PlatformSpec   `json:"spec"`
-	Status PlatformStatus `json:"status,omitempty"`
+	Status PlatformStatus `json:"status,omitzero"`
 }
 
 // PlatformList is the list type for Platforms.

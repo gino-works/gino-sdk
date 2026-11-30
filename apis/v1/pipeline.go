@@ -31,7 +31,7 @@ type Pipeline struct {
 	apimachineryapismetav1.ObjectMeta `json:"metadata,omitempty"`
 
 	Spec   PipelineSpec   `json:"spec"`
-	Status PipelineStatus `json:"status,omitempty"`
+	Status PipelineStatus `json:"status,omitzero"`
 }
 
 // PipelineList is the list type for Pipeline.

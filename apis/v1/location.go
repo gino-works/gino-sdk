@@ -13,7 +13,7 @@ type Location struct {
 	apimachineryapismetav1.ObjectMeta `json:"metadata,omitempty"`
 
 	Spec   LocationSpec   `json:"spec"`
-	Status LocationStatus `json:"status,omitempty"`
+	Status LocationStatus `json:"status,omitzero"`
 }
 
 // LocationList is the list type for Locations.

@@ -21,7 +21,7 @@ type WorkerAssignment struct {
 	apimachineryapismetav1.ObjectMeta `json:"metadata,omitempty"`
 
 	Spec   WorkerAssignmentSpec   `json:"spec"`
-	Status WorkerAssignmentStatus `json:"status,omitempty"`
+	Status WorkerAssignmentStatus `json:"status,omitzero"`
 }
 
 // WorkerAssignmentList is the list type for WorkerAssignments.
@@ -50,7 +50,7 @@ type WorkerAssignmentSpec struct {
 	WorkerSpec WorkerSpec `json:"workerSpec"`
 	// Logging holds the logging configuration for this worker.
 	// +optional
-	Logging WorkerLoggingSpec `json:"logging,omitempty"`
+	Logging WorkerLoggingSpec `json:"logging,omitzero"`
 	// InputSets are the resolved inputs for this kind, keyed by Platform name. Every endpoint on
 	// a platform collects the same inputs, so they are stored once and referenced.
 	InputSets map[string][]AssignedInput `json:"inputSets"`

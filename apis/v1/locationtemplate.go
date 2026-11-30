@@ -4,7 +4,7 @@ package v1
 type LocationTemplate struct {
 	// Namespace defines if/how a namespace corresponding to this object will be managed.
 	// +optional
-	Namespace LocationNamespaceSpec `json:"namespace,omitempty"`
+	Namespace LocationNamespaceSpec `json:"namespace,omitzero"`
 	// Cluster is the name of the cluster that endpoints for this site are collected from. This
 	// is the default home of this information but individual Endpoints can override it.
 	// Unset in spec means we will try to resolve it from our parent(s), but unset will mean no
