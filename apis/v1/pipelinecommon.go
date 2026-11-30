@@ -104,7 +104,6 @@ type WorkerLoggingSpec struct {
 // WorkerAugments holds common augments (secrets/env/tbd) for workers.
 type WorkerAugments struct {
 	// +kubebuilder:validation:Minimum=0
-	// +kubebuilder:default=1
 	// +optional
 	Replicas *int32 `json:"replicas,omitempty"`
 

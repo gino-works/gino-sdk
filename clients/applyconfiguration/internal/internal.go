@@ -454,7 +454,6 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: replicas
       type:
         scalar: numeric
-      default: 1
     - name: resources
       type:
         namedType: io.k8s.api.core.v1.ResourceRequirements
@@ -587,7 +586,6 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: replicas
       type:
         scalar: numeric
-      default: 1
     - name: resources
       type:
         namedType: io.k8s.api.core.v1.ResourceRequirements
@@ -1116,7 +1114,6 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: replicas
       type:
         scalar: numeric
-      default: 1
     - name: resources
       type:
         namedType: io.k8s.api.core.v1.ResourceRequirements
