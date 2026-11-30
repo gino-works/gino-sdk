@@ -46,8 +46,10 @@ type WorkerAssignmentSpec struct {
 	// shard stay there. Always 0 when shardSize is 1 (one assignment per endpoint).
 	// +optional
 	Shard int32 `json:"shard,omitempty"`
-	// WorkerSpec holds image/resource spec information for this worker.
-	WorkerSpec WorkerSpec `json:"workerSpec"`
+	// WorkerSpec holds image/resource spec information for this worker; unset is the controller's
+	// defaults.
+	// +optional
+	WorkerSpec WorkerSpec `json:"workerSpec,omitzero"`
 	// Logging holds the logging configuration for this worker.
 	// +optional
 	Logging WorkerLoggingSpec `json:"logging,omitzero"`

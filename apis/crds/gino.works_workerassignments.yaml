@@ -346,8 +346,9 @@ spec:
                 format: int32
                 type: integer
               workerSpec:
-                description: WorkerSpec holds image/resource spec information for
-                  this worker.
+                description: |-
+                  WorkerSpec holds image/resource spec information for this worker; unset is the controller's
+                  defaults.
                 properties:
                   image:
                     description: |-
@@ -439,7 +440,6 @@ spec:
             - inputSets
             - kind
             - pipeline
-            - workerSpec
             type: object
           status:
             description: WorkerAssignmentStatus is the status for a WorkerAssignment

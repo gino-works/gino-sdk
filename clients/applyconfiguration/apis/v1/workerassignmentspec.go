@@ -21,7 +21,8 @@ type WorkerAssignmentSpecApplyConfiguration struct {
 	// this namespace. It is how placement stays sticky across reconciles: endpoints already on a
 	// shard stay there. Always 0 when shardSize is 1 (one assignment per endpoint).
 	Shard *int32 `json:"shard,omitempty"`
-	// WorkerSpec holds image/resource spec information for this worker.
+	// WorkerSpec holds image/resource spec information for this worker; unset is the controller's
+	// defaults.
 	WorkerSpec *WorkerSpecApplyConfiguration `json:"workerSpec,omitempty"`
 	// Logging holds the logging configuration for this worker.
 	Logging *WorkerLoggingSpecApplyConfiguration `json:"logging,omitempty"`
