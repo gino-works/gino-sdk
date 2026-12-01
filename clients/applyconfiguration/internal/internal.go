@@ -160,6 +160,11 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: logRecorderMode
       type:
         scalar: boolean
+    - name: nodeSelector
+      type:
+        map:
+          elementType:
+            scalar: string
     - name: resources
       type:
         namedType: io.k8s.api.core.v1.ResourceRequirements
@@ -167,6 +172,12 @@ var schemaYAML = typed.YAMLObject(`types:
       type:
         scalar: numeric
       default: 10
+    - name: tolerations
+      type:
+        list:
+          elementType:
+            namedType: io.k8s.api.core.v1.Toleration
+          elementRelationship: atomic
 - name: com.github.gino-works.gino-sdk.apis.v1.Cluster
   map:
     fields:
@@ -454,6 +465,11 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: logRecorderMode
       type:
         scalar: boolean
+    - name: nodeSelector
+      type:
+        map:
+          elementType:
+            scalar: string
     - name: replicas
       type:
         scalar: numeric
@@ -465,6 +481,12 @@ var schemaYAML = typed.YAMLObject(`types:
         list:
           elementType:
             scalar: string
+          elementRelationship: atomic
+    - name: tolerations
+      type:
+        list:
+          elementType:
+            namedType: io.k8s.api.core.v1.Toleration
           elementRelationship: atomic
 - name: com.github.gino-works.gino-sdk.apis.v1.EnvVar
   map:
@@ -522,6 +544,11 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: logRecorderMode
       type:
         scalar: boolean
+    - name: nodeSelector
+      type:
+        map:
+          elementType:
+            scalar: string
     - name: resources
       type:
         namedType: io.k8s.api.core.v1.ResourceRequirements
@@ -529,6 +556,12 @@ var schemaYAML = typed.YAMLObject(`types:
       type:
         scalar: numeric
       default: 10
+    - name: tolerations
+      type:
+        list:
+          elementType:
+            namedType: io.k8s.api.core.v1.Toleration
+          elementRelationship: atomic
 - name: com.github.gino-works.gino-sdk.apis.v1.Image
   map:
     fields:
@@ -586,6 +619,11 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: logRecorderMode
       type:
         scalar: boolean
+    - name: nodeSelector
+      type:
+        map:
+          elementType:
+            scalar: string
     - name: replicas
       type:
         scalar: numeric
@@ -597,6 +635,12 @@ var schemaYAML = typed.YAMLObject(`types:
         list:
           elementType:
             scalar: string
+          elementRelationship: atomic
+    - name: tolerations
+      type:
+        list:
+          elementType:
+            namedType: io.k8s.api.core.v1.Toleration
           elementRelationship: atomic
 - name: com.github.gino-works.gino-sdk.apis.v1.Location
   map:
@@ -1085,6 +1129,11 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: logRecorderMode
       type:
         scalar: boolean
+    - name: nodeSelector
+      type:
+        map:
+          elementType:
+            scalar: string
     - name: resources
       type:
         namedType: io.k8s.api.core.v1.ResourceRequirements
@@ -1092,6 +1141,12 @@ var schemaYAML = typed.YAMLObject(`types:
       type:
         scalar: numeric
       default: 10
+    - name: tolerations
+      type:
+        list:
+          elementType:
+            namedType: io.k8s.api.core.v1.Toleration
+          elementRelationship: atomic
 - name: com.github.gino-works.gino-sdk.apis.v1.TargetSelector
   map:
     fields:
@@ -1123,6 +1178,11 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: logRecorderMode
       type:
         scalar: boolean
+    - name: nodeSelector
+      type:
+        map:
+          elementType:
+            scalar: string
     - name: replicas
       type:
         scalar: numeric
@@ -1134,6 +1194,12 @@ var schemaYAML = typed.YAMLObject(`types:
         list:
           elementType:
             scalar: string
+          elementRelationship: atomic
+    - name: tolerations
+      type:
+        list:
+          elementType:
+            namedType: io.k8s.api.core.v1.Toleration
           elementRelationship: atomic
 - name: com.github.gino-works.gino-sdk.apis.v1.UnschedulableReason
   scalar: string
@@ -1297,9 +1363,20 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: image
       type:
         namedType: com.github.gino-works.gino-sdk.apis.v1.Image
+    - name: nodeSelector
+      type:
+        map:
+          elementType:
+            scalar: string
     - name: resources
       type:
         namedType: io.k8s.api.core.v1.ResourceRequirements
+    - name: tolerations
+      type:
+        list:
+          elementType:
+            namedType: io.k8s.api.core.v1.Toleration
+          elementRelationship: atomic
 - name: io.k8s.api.core.v1.ResourceClaim
   map:
     fields:
@@ -1330,6 +1407,28 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: requests
       type:
         namedType: io.k8s.api.core.v1.ResourceList
+- name: io.k8s.api.core.v1.TaintEffect
+  scalar: string
+- name: io.k8s.api.core.v1.Toleration
+  map:
+    fields:
+    - name: effect
+      type:
+        namedType: io.k8s.api.core.v1.TaintEffect
+    - name: key
+      type:
+        scalar: string
+    - name: operator
+      type:
+        namedType: io.k8s.api.core.v1.TolerationOperator
+    - name: tolerationSeconds
+      type:
+        scalar: numeric
+    - name: value
+      type:
+        scalar: string
+- name: io.k8s.api.core.v1.TolerationOperator
+  scalar: string
 - name: io.k8s.apimachinery.pkg.api.resource.Quantity
   scalar: untyped
   list:

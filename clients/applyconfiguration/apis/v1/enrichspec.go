@@ -38,6 +38,30 @@ func (b *EnrichSpecApplyConfiguration) WithResources(value corev1.ResourceRequir
 	return b
 }
 
+// WithNodeSelector puts the entries into the NodeSelector field in the declarative configuration
+// and returns the receiver, so that objects can be build by chaining "With" function invocations.
+// If called multiple times, the entries provided by each call will be put on the NodeSelector field,
+// overwriting an existing map entries in NodeSelector field with the same key.
+func (b *EnrichSpecApplyConfiguration) WithNodeSelector(entries map[string]string) *EnrichSpecApplyConfiguration {
+	if b.WorkerSpecApplyConfiguration.NodeSelector == nil && len(entries) > 0 {
+		b.WorkerSpecApplyConfiguration.NodeSelector = make(map[string]string, len(entries))
+	}
+	for k, v := range entries {
+		b.WorkerSpecApplyConfiguration.NodeSelector[k] = v
+	}
+	return b
+}
+
+// WithTolerations adds the given value to the Tolerations field in the declarative configuration
+// and returns the receiver, so that objects can be build by chaining "With" function invocations.
+// If called multiple times, values provided by each call will be appended to the Tolerations field.
+func (b *EnrichSpecApplyConfiguration) WithTolerations(values ...corev1.Toleration) *EnrichSpecApplyConfiguration {
+	for i := range values {
+		b.WorkerSpecApplyConfiguration.Tolerations = append(b.WorkerSpecApplyConfiguration.Tolerations, values[i])
+	}
+	return b
+}
+
 // WithLogLevel sets the LogLevel field in the declarative configuration to the given value
 // and returns the receiver, so that objects can be built by chaining "With" function invocations.
 // If called multiple times, the LogLevel field is set to the value of the last call.

@@ -16,6 +16,10 @@ type WorkerSpecApplyConfiguration struct {
 	Image *ImageApplyConfiguration `json:"image,omitempty"`
 	// Resources define standard k8s resources for the worker.
 	Resources *corev1.ResourceRequirements `json:"resources,omitempty"`
+	// NodeSelector constrains the worker's pods to nodes with these labels.
+	NodeSelector map[string]string `json:"nodeSelector,omitempty"`
+	// Tolerations let the worker's pods schedule onto matching tainted nodes.
+	Tolerations []corev1.Toleration `json:"tolerations,omitempty"`
 }
 
 // WorkerSpecApplyConfiguration constructs a declarative configuration of the WorkerSpec type for use with
@@ -37,5 +41,29 @@ func (b *WorkerSpecApplyConfiguration) WithImage(value *ImageApplyConfiguration)
 // If called multiple times, the Resources field is set to the value of the last call.
 func (b *WorkerSpecApplyConfiguration) WithResources(value corev1.ResourceRequirements) *WorkerSpecApplyConfiguration {
 	b.Resources = &value
+	return b
+}
+
+// WithNodeSelector puts the entries into the NodeSelector field in the declarative configuration
+// and returns the receiver, so that objects can be build by chaining "With" function invocations.
+// If called multiple times, the entries provided by each call will be put on the NodeSelector field,
+// overwriting an existing map entries in NodeSelector field with the same key.
+func (b *WorkerSpecApplyConfiguration) WithNodeSelector(entries map[string]string) *WorkerSpecApplyConfiguration {
+	if b.NodeSelector == nil && len(entries) > 0 {
+		b.NodeSelector = make(map[string]string, len(entries))
+	}
+	for k, v := range entries {
+		b.NodeSelector[k] = v
+	}
+	return b
+}
+
+// WithTolerations adds the given value to the Tolerations field in the declarative configuration
+// and returns the receiver, so that objects can be build by chaining "With" function invocations.
+// If called multiple times, values provided by each call will be appended to the Tolerations field.
+func (b *WorkerSpecApplyConfiguration) WithTolerations(values ...corev1.Toleration) *WorkerSpecApplyConfiguration {
+	for i := range values {
+		b.Tolerations = append(b.Tolerations, values[i])
+	}
 	return b
 }

@@ -33,6 +33,13 @@ type WorkerSpec struct {
 	// Resources define standard k8s resources for the worker.
 	// +optional
 	Resources k8scorev1.ResourceRequirements `json:"resources,omitzero"`
+	// NodeSelector constrains the worker's pods to nodes with these labels.
+	// +optional
+	NodeSelector map[string]string `json:"nodeSelector,omitempty"`
+	// Tolerations let the worker's pods schedule onto matching tainted nodes.
+	// +optional
+	// +listType=atomic
+	Tolerations []k8scorev1.Toleration `json:"tolerations,omitempty"`
 }
 
 // Merge returns i with every set field of over laid on top.
