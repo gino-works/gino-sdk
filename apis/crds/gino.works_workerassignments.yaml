@@ -59,6 +59,11 @@ spec:
                     messages related to this endpoint (such that downstream workers have "full" information about
                     the endpoint).
                   properties:
+                    cliDefinition:
+                      description: |-
+                        CliDefinition is the matched Platform's cli.definition: the cli driver definition the
+                        collector connects with. Empty is the collector's own pick for Vendor/Platform.
+                      type: string
                     cluster:
                       description: |-
                         Cluster is the cluster that collects the endpoint: where its collection (sessions, probes)

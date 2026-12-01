@@ -18,6 +18,8 @@ type PlatformSpecApplyConfiguration struct {
 	// Transform defines how to transform inputs for this platform. Transforms are executed in order
 	// of the list of PlatformTransform for the given input.
 	Transform map[string][]apisv1.PlatformTransform `json:"transform,omitempty"`
+	// Cli is how cli collectors talk to this platform's endpoints.
+	Cli *PlatformCliApplyConfiguration `json:"cli,omitempty"`
 }
 
 // PlatformSpecApplyConfiguration constructs a declarative configuration of the PlatformSpec type for use with
@@ -59,5 +61,13 @@ func (b *PlatformSpecApplyConfiguration) WithTransform(entries map[string][]apis
 	for k, v := range entries {
 		b.Transform[k] = v
 	}
+	return b
+}
+
+// WithCli sets the Cli field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the Cli field is set to the value of the last call.
+func (b *PlatformSpecApplyConfiguration) WithCli(value *PlatformCliApplyConfiguration) *PlatformSpecApplyConfiguration {
+	b.Cli = value
 	return b
 }

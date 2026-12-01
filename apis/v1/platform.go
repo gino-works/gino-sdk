@@ -34,6 +34,19 @@ type PlatformSpec struct {
 	// Transform defines how to transform inputs for this platform. Transforms are executed in order
 	// of the list of PlatformTransform for the given input.
 	Transform map[string][]PlatformTransform `json:"transform"`
+	// Cli is how cli collectors talk to this platform's endpoints.
+	// +optional
+	Cli PlatformCli `json:"cli,omitzero"`
+}
+
+// PlatformCli is how cli collectors talk to a platform's endpoints.
+type PlatformCli struct {
+	// Definition is the cli driver definition to connect with (for the scrapli based collector: a
+	// definition name, or a file path in the collector image for custom definitions layered in).
+	// Unset is the collector's own pick for the endpoint's vendor/platform. Resolved onto each
+	// endpoint (WorkerAssignmentEndpoint.CliDefinition), which is how the collector gets it.
+	// +optional
+	Definition string `json:"definition,omitzero"`
 }
 
 // PlatformStatus is the status for a Platform resource.

@@ -9,6 +9,7 @@ type Platform struct {
 	Name   string
 	Match  ginosdkapisv1.PlatformMatch
 	Inputs map[string]PlatformInput
+	Cli    ginosdkapisv1.PlatformCli
 }
 
 // PlatformInput holds the implementation that actually collects/generates the input and the

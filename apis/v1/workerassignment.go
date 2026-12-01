@@ -90,6 +90,10 @@ type WorkerAssignmentEndpoint struct {
 	Profile  string `json:"profile,omitempty"`
 	// PlatformName is the key into spec.inputSets -- the matched Platform's name.
 	PlatformName string `json:"platformName"`
+	// CliDefinition is the matched Platform's cli.definition: the cli driver definition the
+	// collector connects with. Empty is the collector's own pick for Vendor/Platform.
+	// +optional
+	CliDefinition string `json:"cliDefinition,omitzero"`
 	// Credentials names the Secret in the endpoint's (and so the worker's) namespace holding this
 	// endpoint's credentials for this kind; empty when none were resolved, in which case the
 	// plugin's Open gets no credentials.

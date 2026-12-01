@@ -26,6 +26,9 @@ var schemaYAML = typed.YAMLObject(`types:
 - name: com.github.gino-works.gino-sdk.apis.v1.AssignedEndpoint
   map:
     fields:
+    - name: cliDefinition
+      type:
+        scalar: string
     - name: cluster
       type:
         scalar: string
@@ -937,6 +940,12 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: status
       type:
         namedType: com.github.gino-works.gino-sdk.apis.v1.PlatformStatus
+- name: com.github.gino-works.gino-sdk.apis.v1.PlatformCli
+  map:
+    fields:
+    - name: definition
+      type:
+        scalar: string
 - name: com.github.gino-works.gino-sdk.apis.v1.PlatformInput
   map:
     fields:
@@ -964,6 +973,9 @@ var schemaYAML = typed.YAMLObject(`types:
 - name: com.github.gino-works.gino-sdk.apis.v1.PlatformSpec
   map:
     fields:
+    - name: cli
+      type:
+        namedType: com.github.gino-works.gino-sdk.apis.v1.PlatformCli
     - name: inputs
       type:
         map:
@@ -1158,6 +1170,9 @@ var schemaYAML = typed.YAMLObject(`types:
 - name: com.github.gino-works.gino-sdk.apis.v1.WorkerAssignmentEndpoint
   map:
     fields:
+    - name: cliDefinition
+      type:
+        scalar: string
     - name: cluster
       type:
         scalar: string

@@ -30,6 +30,9 @@ type WorkerAssignmentEndpointApplyConfiguration struct {
 	Profile  *string `json:"profile,omitempty"`
 	// PlatformName is the key into spec.inputSets -- the matched Platform's name.
 	PlatformName *string `json:"platformName,omitempty"`
+	// CliDefinition is the matched Platform's cli.definition: the cli driver definition the
+	// collector connects with. Empty is the collector's own pick for Vendor/Platform.
+	CliDefinition *string `json:"cliDefinition,omitempty"`
 	// Credentials names the Secret in the endpoint's (and so the worker's) namespace holding this
 	// endpoint's credentials for this kind; empty when none were resolved, in which case the
 	// plugin's Open gets no credentials.
@@ -123,6 +126,14 @@ func (b *WorkerAssignmentEndpointApplyConfiguration) WithProfile(value string) *
 // If called multiple times, the PlatformName field is set to the value of the last call.
 func (b *WorkerAssignmentEndpointApplyConfiguration) WithPlatformName(value string) *WorkerAssignmentEndpointApplyConfiguration {
 	b.PlatformName = &value
+	return b
+}
+
+// WithCliDefinition sets the CliDefinition field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the CliDefinition field is set to the value of the last call.
+func (b *WorkerAssignmentEndpointApplyConfiguration) WithCliDefinition(value string) *WorkerAssignmentEndpointApplyConfiguration {
+	b.CliDefinition = &value
 	return b
 }
 

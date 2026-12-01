@@ -172,6 +172,7 @@ func (r *Registry) Manifests() Manifests {
 				Match:     p.Match,
 				Inputs:    make(map[string]ginosdkapisv1.PlatformInput, len(p.Inputs)),
 				Transform: make(map[string][]ginosdkapisv1.PlatformTransform, len(p.Inputs)),
+				Cli:       p.Cli,
 			},
 		}
 

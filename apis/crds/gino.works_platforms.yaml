@@ -44,6 +44,17 @@ spec:
           spec:
             description: PlatformSpec is the spec for a Platform resource.
             properties:
+              cli:
+                description: Cli is how cli collectors talk to this platform's endpoints.
+                properties:
+                  definition:
+                    description: |-
+                      Definition is the cli driver definition to connect with (for the scrapli based collector: a
+                      definition name, or a file path in the collector image for custom definitions layered in).
+                      Unset is the collector's own pick for the endpoint's vendor/platform. Resolved onto each
+                      endpoint (WorkerAssignmentEndpoint.CliDefinition), which is how the collector gets it.
+                    type: string
+                type: object
               inputs:
                 additionalProperties:
                   description: PlatformInput defines an input for this platform.

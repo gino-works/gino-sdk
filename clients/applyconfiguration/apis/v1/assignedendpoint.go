@@ -97,6 +97,14 @@ func (b *AssignedEndpointApplyConfiguration) WithPlatformName(value string) *Ass
 	return b
 }
 
+// WithCliDefinition sets the CliDefinition field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the CliDefinition field is set to the value of the last call.
+func (b *AssignedEndpointApplyConfiguration) WithCliDefinition(value string) *AssignedEndpointApplyConfiguration {
+	b.WorkerAssignmentEndpointApplyConfiguration.CliDefinition = &value
+	return b
+}
+
 // WithCredentials sets the Credentials field in the declarative configuration to the given value
 // and returns the receiver, so that objects can be built by chaining "With" function invocations.
 // If called multiple times, the Credentials field is set to the value of the last call.

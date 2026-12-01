@@ -112,6 +112,8 @@ func ForKind(kind schema.GroupVersionKind) interface{} {
 		return &apisv1.PipelineStatusApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("Platform"):
 		return &apisv1.PlatformApplyConfiguration{}
+	case v1.SchemeGroupVersion.WithKind("PlatformCli"):
+		return &apisv1.PlatformCliApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("PlatformInput"):
 		return &apisv1.PlatformInputApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("PlatformMatch"):
