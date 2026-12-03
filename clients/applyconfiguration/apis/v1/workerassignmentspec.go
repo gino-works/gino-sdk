@@ -19,7 +19,7 @@ type WorkerAssignmentSpecApplyConfiguration struct {
 	Kind *apisv1.CollectorKind `json:"kind,omitempty"`
 	// Shard is this assignment's index among the assignments for the same pipeline/cluster/kind in
 	// this namespace. It is how placement stays sticky across reconciles: endpoints already on a
-	// shard stay there. Always 0 when shardSize is 1 (one assignment per endpoint).
+	// shard stay there. Always 0 when targetsPerReplica is 1 (one assignment per endpoint).
 	Shard *int32 `json:"shard,omitempty"`
 	// WorkerSpec holds image/resource spec information for this worker; unset is the controller's
 	// defaults.

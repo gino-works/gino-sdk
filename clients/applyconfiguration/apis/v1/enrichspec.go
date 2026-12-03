@@ -62,6 +62,14 @@ func (b *EnrichSpecApplyConfiguration) WithTolerations(values ...corev1.Tolerati
 	return b
 }
 
+// WithTargetsPerReplica sets the TargetsPerReplica field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the TargetsPerReplica field is set to the value of the last call.
+func (b *EnrichSpecApplyConfiguration) WithTargetsPerReplica(value int32) *EnrichSpecApplyConfiguration {
+	b.WorkerSpecApplyConfiguration.TargetsPerReplica = &value
+	return b
+}
+
 // WithLogLevel sets the LogLevel field in the declarative configuration to the given value
 // and returns the receiver, so that objects can be built by chaining "With" function invocations.
 // If called multiple times, the LogLevel field is set to the value of the last call.
@@ -83,14 +91,6 @@ func (b *EnrichSpecApplyConfiguration) WithLogDevMode(value bool) *EnrichSpecApp
 // If called multiple times, the LogRecorderMode field is set to the value of the last call.
 func (b *EnrichSpecApplyConfiguration) WithLogRecorderMode(value bool) *EnrichSpecApplyConfiguration {
 	b.WorkerLoggingSpecApplyConfiguration.LogRecorderMode = &value
-	return b
-}
-
-// WithReplicas sets the Replicas field in the declarative configuration to the given value
-// and returns the receiver, so that objects can be built by chaining "With" function invocations.
-// If called multiple times, the Replicas field is set to the value of the last call.
-func (b *EnrichSpecApplyConfiguration) WithReplicas(value int32) *EnrichSpecApplyConfiguration {
-	b.WorkerAugmentsApplyConfiguration.Replicas = &value
 	return b
 }
 

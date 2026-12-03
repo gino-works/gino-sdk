@@ -7,7 +7,6 @@ package v1
 //
 // WorkerAugments holds common augments (secrets/env/tbd) for workers.
 type WorkerAugmentsApplyConfiguration struct {
-	Replicas *int32 `json:"replicas,omitempty"`
 	// Secrets are the names of secrets to mount on the worker, each at /secrets/<name>/<key>. A
 	// name is a Secret in the manager namespace (where the worker runs) or, when there is none, one
 	// replicated there from the manager's mount (--replicate-dir, typically a csi secrets mount),
@@ -22,14 +21,6 @@ type WorkerAugmentsApplyConfiguration struct {
 // apply.
 func WorkerAugments() *WorkerAugmentsApplyConfiguration {
 	return &WorkerAugmentsApplyConfiguration{}
-}
-
-// WithReplicas sets the Replicas field in the declarative configuration to the given value
-// and returns the receiver, so that objects can be built by chaining "With" function invocations.
-// If called multiple times, the Replicas field is set to the value of the last call.
-func (b *WorkerAugmentsApplyConfiguration) WithReplicas(value int32) *WorkerAugmentsApplyConfiguration {
-	b.Replicas = &value
-	return b
 }
 
 // WithSecrets adds the given value to the Secrets field in the declarative configuration

@@ -14,12 +14,21 @@ type WorkerSpecApplyConfiguration struct {
 	// Image is the override image to set on this worker, defaulted to whatever the controller was
 	// deployed w/ for this otherwise.
 	Image *ImageApplyConfiguration `json:"image,omitempty"`
-	// Resources define standard k8s resources for the worker.
+	// Resources define standard k8s resources for the worker. This does not scale with the target
+	// count, so set a low request (if at all), and a limit that aligns with your specified target
+	// count.
 	Resources *corev1.ResourceRequirements `json:"resources,omitempty"`
 	// NodeSelector constrains the worker's pods to nodes with these labels.
 	NodeSelector map[string]string `json:"nodeSelector,omitempty"`
 	// Tolerations let the worker's pods schedule onto matching tainted nodes.
 	Tolerations []corev1.Toleration `json:"tolerations,omitempty"`
+	// TargetsPerReplica is how many targets one replica takes: the replica count is
+	// ceil(targets / TargetsPerReplica). Collectors get their own targets sharded by the controller
+	// based on the endpoints this pipeline targets -- Processing tier things are shared consumers
+	// on the queue and this just drives replica count of those workers. Default value of 25 is
+	// applied by the controller but not stored in the cr in order to not have the apiserver churn
+	// if/when users apply an unset field here.
+	TargetsPerReplica *int32 `json:"targetsPerReplica,omitempty"`
 }
 
 // WorkerSpecApplyConfiguration constructs a declarative configuration of the WorkerSpec type for use with
@@ -65,5 +74,13 @@ func (b *WorkerSpecApplyConfiguration) WithTolerations(values ...corev1.Tolerati
 	for i := range values {
 		b.Tolerations = append(b.Tolerations, values[i])
 	}
+	return b
+}
+
+// WithTargetsPerReplica sets the TargetsPerReplica field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the TargetsPerReplica field is set to the value of the last call.
+func (b *WorkerSpecApplyConfiguration) WithTargetsPerReplica(value int32) *WorkerSpecApplyConfiguration {
+	b.TargetsPerReplica = &value
 	return b
 }

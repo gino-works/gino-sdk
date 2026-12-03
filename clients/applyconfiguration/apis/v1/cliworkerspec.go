@@ -11,9 +11,8 @@ import (
 //
 // CliWorkerSpec defines configuration for cli workers.
 type CliWorkerSpecApplyConfiguration struct {
-	WorkerSpecApplyConfiguration         `json:""`
-	WorkerLoggingSpecApplyConfiguration  `json:""`
-	CollectionShardingApplyConfiguration `json:""`
+	WorkerSpecApplyConfiguration        `json:""`
+	WorkerLoggingSpecApplyConfiguration `json:""`
 }
 
 // CliWorkerSpecApplyConfiguration constructs a declarative configuration of the CliWorkerSpec type for use with
@@ -62,6 +61,14 @@ func (b *CliWorkerSpecApplyConfiguration) WithTolerations(values ...corev1.Toler
 	return b
 }
 
+// WithTargetsPerReplica sets the TargetsPerReplica field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the TargetsPerReplica field is set to the value of the last call.
+func (b *CliWorkerSpecApplyConfiguration) WithTargetsPerReplica(value int32) *CliWorkerSpecApplyConfiguration {
+	b.WorkerSpecApplyConfiguration.TargetsPerReplica = &value
+	return b
+}
+
 // WithLogLevel sets the LogLevel field in the declarative configuration to the given value
 // and returns the receiver, so that objects can be built by chaining "With" function invocations.
 // If called multiple times, the LogLevel field is set to the value of the last call.
@@ -83,13 +90,5 @@ func (b *CliWorkerSpecApplyConfiguration) WithLogDevMode(value bool) *CliWorkerS
 // If called multiple times, the LogRecorderMode field is set to the value of the last call.
 func (b *CliWorkerSpecApplyConfiguration) WithLogRecorderMode(value bool) *CliWorkerSpecApplyConfiguration {
 	b.WorkerLoggingSpecApplyConfiguration.LogRecorderMode = &value
-	return b
-}
-
-// WithShardSize sets the ShardSize field in the declarative configuration to the given value
-// and returns the receiver, so that objects can be built by chaining "With" function invocations.
-// If called multiple times, the ShardSize field is set to the value of the last call.
-func (b *CliWorkerSpecApplyConfiguration) WithShardSize(value int32) *CliWorkerSpecApplyConfiguration {
-	b.CollectionShardingApplyConfiguration.ShardSize = &value
 	return b
 }

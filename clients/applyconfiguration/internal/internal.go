@@ -168,10 +168,9 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: resources
       type:
         namedType: io.k8s.api.core.v1.ResourceRequirements
-    - name: shardSize
+    - name: targetsPerReplica
       type:
         scalar: numeric
-      default: 10
     - name: tolerations
       type:
         list:
@@ -470,9 +469,6 @@ var schemaYAML = typed.YAMLObject(`types:
         map:
           elementType:
             scalar: string
-    - name: replicas
-      type:
-        scalar: numeric
     - name: resources
       type:
         namedType: io.k8s.api.core.v1.ResourceRequirements
@@ -482,6 +478,9 @@ var schemaYAML = typed.YAMLObject(`types:
           elementType:
             scalar: string
           elementRelationship: atomic
+    - name: targetsPerReplica
+      type:
+        scalar: numeric
     - name: tolerations
       type:
         list:
@@ -552,10 +551,9 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: resources
       type:
         namedType: io.k8s.api.core.v1.ResourceRequirements
-    - name: shardSize
+    - name: targetsPerReplica
       type:
         scalar: numeric
-      default: 10
     - name: tolerations
       type:
         list:
@@ -624,9 +622,6 @@ var schemaYAML = typed.YAMLObject(`types:
         map:
           elementType:
             scalar: string
-    - name: replicas
-      type:
-        scalar: numeric
     - name: resources
       type:
         namedType: io.k8s.api.core.v1.ResourceRequirements
@@ -636,6 +631,9 @@ var schemaYAML = typed.YAMLObject(`types:
           elementType:
             scalar: string
           elementRelationship: atomic
+    - name: targetsPerReplica
+      type:
+        scalar: numeric
     - name: tolerations
       type:
         list:
@@ -1063,10 +1061,6 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: load
       type:
         namedType: com.github.gino-works.gino-sdk.apis.v1.LoadSpec
-    - name: targetReplicaMultiplier
-      type:
-        scalar: numeric
-      default: 25
     - name: transform
       type:
         namedType: com.github.gino-works.gino-sdk.apis.v1.TransformSpec
@@ -1137,10 +1131,9 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: resources
       type:
         namedType: io.k8s.api.core.v1.ResourceRequirements
-    - name: shardSize
+    - name: targetsPerReplica
       type:
         scalar: numeric
-      default: 10
     - name: tolerations
       type:
         list:
@@ -1183,9 +1176,6 @@ var schemaYAML = typed.YAMLObject(`types:
         map:
           elementType:
             scalar: string
-    - name: replicas
-      type:
-        scalar: numeric
     - name: resources
       type:
         namedType: io.k8s.api.core.v1.ResourceRequirements
@@ -1195,6 +1185,9 @@ var schemaYAML = typed.YAMLObject(`types:
           elementType:
             scalar: string
           elementRelationship: atomic
+    - name: targetsPerReplica
+      type:
+        scalar: numeric
     - name: tolerations
       type:
         list:
@@ -1371,6 +1364,9 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: resources
       type:
         namedType: io.k8s.api.core.v1.ResourceRequirements
+    - name: targetsPerReplica
+      type:
+        scalar: numeric
     - name: tolerations
       type:
         list:

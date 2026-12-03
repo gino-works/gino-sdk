@@ -11,9 +11,8 @@ import (
 //
 // HTTPWorkerSpec defines configuration for http workers.
 type HTTPWorkerSpecApplyConfiguration struct {
-	WorkerSpecApplyConfiguration         `json:""`
-	WorkerLoggingSpecApplyConfiguration  `json:""`
-	CollectionShardingApplyConfiguration `json:""`
+	WorkerSpecApplyConfiguration        `json:""`
+	WorkerLoggingSpecApplyConfiguration `json:""`
 }
 
 // HTTPWorkerSpecApplyConfiguration constructs a declarative configuration of the HTTPWorkerSpec type for use with
@@ -62,6 +61,14 @@ func (b *HTTPWorkerSpecApplyConfiguration) WithTolerations(values ...corev1.Tole
 	return b
 }
 
+// WithTargetsPerReplica sets the TargetsPerReplica field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the TargetsPerReplica field is set to the value of the last call.
+func (b *HTTPWorkerSpecApplyConfiguration) WithTargetsPerReplica(value int32) *HTTPWorkerSpecApplyConfiguration {
+	b.WorkerSpecApplyConfiguration.TargetsPerReplica = &value
+	return b
+}
+
 // WithLogLevel sets the LogLevel field in the declarative configuration to the given value
 // and returns the receiver, so that objects can be built by chaining "With" function invocations.
 // If called multiple times, the LogLevel field is set to the value of the last call.
@@ -83,13 +90,5 @@ func (b *HTTPWorkerSpecApplyConfiguration) WithLogDevMode(value bool) *HTTPWorke
 // If called multiple times, the LogRecorderMode field is set to the value of the last call.
 func (b *HTTPWorkerSpecApplyConfiguration) WithLogRecorderMode(value bool) *HTTPWorkerSpecApplyConfiguration {
 	b.WorkerLoggingSpecApplyConfiguration.LogRecorderMode = &value
-	return b
-}
-
-// WithShardSize sets the ShardSize field in the declarative configuration to the given value
-// and returns the receiver, so that objects can be built by chaining "With" function invocations.
-// If called multiple times, the ShardSize field is set to the value of the last call.
-func (b *HTTPWorkerSpecApplyConfiguration) WithShardSize(value int32) *HTTPWorkerSpecApplyConfiguration {
-	b.CollectionShardingApplyConfiguration.ShardSize = &value
 	return b
 }

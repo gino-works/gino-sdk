@@ -32,8 +32,6 @@ func ForKind(kind schema.GroupVersionKind) interface{} {
 		return &apisv1.CliWorkerSpecApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("Cluster"):
 		return &apisv1.ClusterApplyConfiguration{}
-	case v1.SchemeGroupVersion.WithKind("CollectionSharding"):
-		return &apisv1.CollectionShardingApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("CollectionSpec"):
 		return &apisv1.CollectionSpecApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("CollectionWorkers"):

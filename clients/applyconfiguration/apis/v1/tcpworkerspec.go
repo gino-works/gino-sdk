@@ -11,9 +11,8 @@ import (
 //
 // TCPWorkerSpec defines configuration for tcp workers.
 type TCPWorkerSpecApplyConfiguration struct {
-	WorkerSpecApplyConfiguration         `json:""`
-	WorkerLoggingSpecApplyConfiguration  `json:""`
-	CollectionShardingApplyConfiguration `json:""`
+	WorkerSpecApplyConfiguration        `json:""`
+	WorkerLoggingSpecApplyConfiguration `json:""`
 }
 
 // TCPWorkerSpecApplyConfiguration constructs a declarative configuration of the TCPWorkerSpec type for use with
@@ -62,6 +61,14 @@ func (b *TCPWorkerSpecApplyConfiguration) WithTolerations(values ...corev1.Toler
 	return b
 }
 
+// WithTargetsPerReplica sets the TargetsPerReplica field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the TargetsPerReplica field is set to the value of the last call.
+func (b *TCPWorkerSpecApplyConfiguration) WithTargetsPerReplica(value int32) *TCPWorkerSpecApplyConfiguration {
+	b.WorkerSpecApplyConfiguration.TargetsPerReplica = &value
+	return b
+}
+
 // WithLogLevel sets the LogLevel field in the declarative configuration to the given value
 // and returns the receiver, so that objects can be built by chaining "With" function invocations.
 // If called multiple times, the LogLevel field is set to the value of the last call.
@@ -83,13 +90,5 @@ func (b *TCPWorkerSpecApplyConfiguration) WithLogDevMode(value bool) *TCPWorkerS
 // If called multiple times, the LogRecorderMode field is set to the value of the last call.
 func (b *TCPWorkerSpecApplyConfiguration) WithLogRecorderMode(value bool) *TCPWorkerSpecApplyConfiguration {
 	b.WorkerLoggingSpecApplyConfiguration.LogRecorderMode = &value
-	return b
-}
-
-// WithShardSize sets the ShardSize field in the declarative configuration to the given value
-// and returns the receiver, so that objects can be built by chaining "With" function invocations.
-// If called multiple times, the ShardSize field is set to the value of the last call.
-func (b *TCPWorkerSpecApplyConfiguration) WithShardSize(value int32) *TCPWorkerSpecApplyConfiguration {
-	b.CollectionShardingApplyConfiguration.ShardSize = &value
 	return b
 }

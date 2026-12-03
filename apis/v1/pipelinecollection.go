@@ -14,35 +14,20 @@ type CollectionWorkers struct {
 	HTTP HTTPWorkerSpec `json:"http"`
 }
 
-// CollectionSharding holds sharding information for the collection. Its own type to be used
-// across all worker types with `inline`.
-type CollectionSharding struct {
-	// ShardSize is the number of target endpoints per replica -- setting this to 1 means 1:1
-	// endpoint to collector.
-	// +kubebuilder:validation:Minimum=1
-	// +kubebuilder:validation:Maximum=10000
-	// +kubebuilder:default=10
-	// +optional
-	ShardSize int32 `json:"shardSize,omitempty"`
-}
-
 // TCPWorkerSpec defines configuration for tcp workers.
 type TCPWorkerSpec struct {
-	WorkerSpec         `json:",inline"`
-	WorkerLoggingSpec  `json:",inline"`
-	CollectionSharding `json:",inline"`
+	WorkerSpec        `json:",inline"`
+	WorkerLoggingSpec `json:",inline"`
 }
 
 // CliWorkerSpec defines configuration for cli workers.
 type CliWorkerSpec struct {
-	WorkerSpec         `json:",inline"`
-	WorkerLoggingSpec  `json:",inline"`
-	CollectionSharding `json:",inline"`
+	WorkerSpec        `json:",inline"`
+	WorkerLoggingSpec `json:",inline"`
 }
 
 // HTTPWorkerSpec defines configuration for http workers.
 type HTTPWorkerSpec struct {
-	WorkerSpec         `json:",inline"`
-	WorkerLoggingSpec  `json:",inline"`
-	CollectionSharding `json:",inline"`
+	WorkerSpec        `json:",inline"`
+	WorkerLoggingSpec `json:",inline"`
 }

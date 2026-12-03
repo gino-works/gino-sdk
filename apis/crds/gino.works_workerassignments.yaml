@@ -347,7 +347,7 @@ spec:
                 description: |-
                   Shard is this assignment's index among the assignments for the same pipeline/cluster/kind in
                   this namespace. It is how placement stays sticky across reconciles: endpoints already on a
-                  shard stay there. Always 0 when shardSize is 1 (one assignment per endpoint).
+                  shard stay there. Always 0 when targetsPerReplica is 1 (one assignment per endpoint).
                 format: int32
                 type: integer
               workerSpec:
@@ -386,7 +386,10 @@ spec:
                       with these labels.
                     type: object
                   resources:
-                    description: Resources define standard k8s resources for the worker.
+                    description: |-
+                      Resources define standard k8s resources for the worker. This does not scale with the target
+                      count, so set a low request (if at all), and a limit that aligns with your specified target
+                      count.
                     properties:
                       claims:
                         description: |-
@@ -444,6 +447,17 @@ spec:
                           More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
                         type: object
                     type: object
+                  targetsPerReplica:
+                    description: |-
+                      TargetsPerReplica is how many targets one replica takes: the replica count is
+                      ceil(targets / TargetsPerReplica). Collectors get their own targets sharded by the controller
+                      based on the endpoints this pipeline targets -- Processing tier things are shared consumers
+                      on the queue and this just drives replica count of those workers. Default value of 25 is
+                      applied by the controller but not stored in the cr in order to not have the apiserver churn
+                      if/when users apply an unset field here.
+                    format: int32
+                    minimum: 1
+                    type: integer
                   tolerations:
                     description: Tolerations let the worker's pods schedule onto matching
                       tainted nodes.
