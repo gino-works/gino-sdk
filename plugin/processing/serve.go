@@ -7,6 +7,7 @@ import (
 	"os"
 
 	ginosdkconstants "github.com/gino-works/gino-sdk/constants"
+	ginosdkpluginmemlimit "github.com/gino-works/gino-sdk/plugin/memlimit"
 	"google.golang.org/grpc"
 )
 
@@ -15,6 +16,11 @@ func Serve(
 	ctx context.Context,
 	registerF func(srv *grpc.Server),
 ) error {
+	_, err := ginosdkpluginmemlimit.Apply()
+	if err != nil {
+		return err
+	}
+
 	lc := net.ListenConfig{}
 
 	lis, err := lc.Listen(ctx, "unix", ginosdkconstants.GinoPluginSocketPath)

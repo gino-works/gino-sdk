@@ -11,6 +11,7 @@ import (
 
 	ginosdkapisv1 "github.com/gino-works/gino-sdk/apis/v1"
 	ginosdkconstants "github.com/gino-works/gino-sdk/constants"
+	ginosdkpluginmemlimit "github.com/gino-works/gino-sdk/plugin/memlimit"
 	ginosdkpluginv1 "github.com/gino-works/gino-sdk/plugin/v1"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
@@ -59,6 +60,11 @@ func Run(
 	name string,
 	newWorker NewWorker,
 ) error {
+	_, err := ginosdkpluginmemlimit.Apply()
+	if err != nil {
+		return err
+	}
+
 	s := &server{
 		l:           l,
 		ctx:         ctx,
