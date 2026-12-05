@@ -16,9 +16,12 @@ type Model struct {
 	// Emit is when the enricher emits a document for this version, see ModelEnrichEmitSpec. The
 	// zero value leaves it to the api server's default (allRefreshed: one document per full
 	// cycle); to emit on particular inputs set Type to EnrichEmitInputs and list them.
-	Emit   ginosdkapisv1.ModelEnrichEmitSpec
-	Enrich Enrich
-	Load   Load
+	Emit ginosdkapisv1.ModelEnrichEmitSpec
+	// LoadSpec is how the loader batches this version's documents (maxWait/maxCount). The zero
+	// value leaves both to the api server's defaults (3m/100).
+	LoadSpec ginosdkapisv1.ModelLoadSpec
+	Enrich   Enrich
+	Load     Load
 }
 
 // ModelInput is one input a model version wants and how fresh: exactly one of Freshness or At,

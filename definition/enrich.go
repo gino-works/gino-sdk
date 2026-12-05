@@ -154,7 +154,7 @@ func (r *Registry) Enrich(
 	endpoint ginosdkapisv1.WorkerAssignmentEndpoint,
 	inputs EnrichInputs,
 ) (any, error) {
-	for _, m := range r.models[model] {
+	for _, m := range r.models[model] { //nolint: gocritic
 		if m.Version != version {
 			continue
 		}

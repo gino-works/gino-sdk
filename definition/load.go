@@ -109,7 +109,7 @@ func (r *Registry) Load(
 	model, version string,
 	inputs LoadInputs,
 ) error {
-	for _, m := range r.models[model] {
+	for _, m := range r.models[model] { //nolint: gocritic
 		if m.Version != version {
 			continue
 		}

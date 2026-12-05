@@ -62,8 +62,8 @@ func New(
 		r.platforms[p.Name] = p
 	}
 
-	for _, m := range models {
-		for _, existing := range r.models[m.Name] {
+	for _, m := range models { //nolint: gocritic
+		for _, existing := range r.models[m.Name] { //nolint: gocritic
 			if existing.Version == m.Version {
 				return nil, fmt.Errorf("%w: model %s/%s", ErrDuplicate, m.Name, m.Version)
 			}
@@ -104,7 +104,7 @@ func New(
 	for name, versions := range r.models {
 		targets := 0
 
-		for _, m := range versions {
+		for _, m := range versions { //nolint: gocritic
 			if m.IsTarget {
 				targets++
 			}

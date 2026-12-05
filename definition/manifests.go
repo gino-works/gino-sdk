@@ -202,7 +202,7 @@ func (r *Registry) Manifests() Manifests {
 			ObjectMeta: apimachineryapismetav1.ObjectMeta{Name: name},
 		}
 
-		for _, m := range versions {
+		for _, m := range versions { //nolint: gocritic
 			if m.IsTarget {
 				cr.Spec.TargetVersion = m.Version
 			}
@@ -212,6 +212,7 @@ func (r *Registry) Manifests() Manifests {
 				EnrichSpec: ginosdkapisv1.ModelEnrichSpec{
 					Emit: m.Emit,
 				},
+				LoadSpec: m.LoadSpec,
 			}
 
 			for _, in := range m.Inputs {
