@@ -15,6 +15,10 @@ func StatusFor(err error) error {
 		errors.Is(err, ginosdkdefinition.ErrUnknownInput),
 		errors.Is(err, ginosdkdefinition.ErrUnknownModel):
 		return status.Error(codes.InvalidArgument, err.Error())
+	case errors.Is(err, ginosdkdefinition.ErrSinkUnavailable):
+		// the sink (database, cache, ...) is down, not the document: UNAVAILABLE is what gino's
+		// loader nacks for redelivery. anything else it takes as a bad document, and fails it.
+		return status.Error(codes.Unavailable, err.Error())
 	default:
 		return status.Error(codes.Internal, err.Error())
 	}
