@@ -343,6 +343,15 @@ spec:
                 description: Pipeline is the name of the pipeline this assignment
                   is a child of.
                 type: string
+              rollout:
+                default: paced
+                description: |-
+                  Rollout determines how the worker deployments get rolled out -- either paced by a limiter
+                  or immediately pushed as fast as the global limiter allows.
+                enum:
+                - paced
+                - immediate
+                type: string
               shard:
                 description: |-
                   Shard is this assignment's index among the assignments for the same pipeline/cluster/kind in

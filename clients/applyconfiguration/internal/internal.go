@@ -222,6 +222,10 @@ var schemaYAML = typed.YAMLObject(`types:
 - name: com.github.gino-works.gino-sdk.apis.v1.CollectionSpec
   map:
     fields:
+    - name: rollout
+      type:
+        namedType: com.github.gino-works.gino-sdk.apis.v1.RolloutMode
+      default: paced
     - name: workers
       type:
         namedType: com.github.gino-works.gino-sdk.apis.v1.CollectionWorkers
@@ -1087,6 +1091,8 @@ var schemaYAML = typed.YAMLObject(`types:
         scalar: string
 - name: com.github.gino-works.gino-sdk.apis.v1.ResolvedSourceKind
   scalar: string
+- name: com.github.gino-works.gino-sdk.apis.v1.RolloutMode
+  scalar: string
 - name: com.github.gino-works.gino-sdk.apis.v1.TCPPlatformInput
   map:
     fields:
@@ -1317,6 +1323,10 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: pipeline
       type:
         scalar: string
+    - name: rollout
+      type:
+        namedType: com.github.gino-works.gino-sdk.apis.v1.RolloutMode
+      default: paced
     - name: shard
       type:
         scalar: numeric

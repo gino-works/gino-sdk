@@ -15,6 +15,19 @@ const (
 	CollectorKindHTTP CollectorKind = "http"
 )
 
+// RolloutMode is how worker assignments get rolled out.
+// +kubebuilder:validation:Enum=paced;immediate
+type RolloutMode string
+
+// enumerations of RolloutMode.
+const (
+	// RolloutPaced (the default) rolls a pipeline's collectors no faster than target count over
+	// max freshness (w/ a cap).
+	RolloutPaced RolloutMode = "paced"
+	// RolloutImmediate rolls as fast as the global cap allows.
+	RolloutImmediate RolloutMode = "immediate"
+)
+
 // Pipeline is an object that defines how endpoints get mapped to a pipeline -- that is the process
 // of collecting, normalizing, and loading data. The result of a Pipeline being reconciled is the
 // WorkerAssignment crs that hold the resolved information about the collection deployment(s), the

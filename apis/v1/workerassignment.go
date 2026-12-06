@@ -60,6 +60,11 @@ type WorkerAssignmentSpec struct {
 	// +listType=atomic
 	// +kubebuilder:validation:MinItems=1
 	Endpoints []WorkerAssignmentEndpoint `json:"endpoints"`
+	// Rollout determines how the worker deployments get rolled out -- either paced by a limiter
+	// or immediately pushed as fast as the global limiter allows.
+	// +kubebuilder:default=paced
+	// +optional
+	Rollout RolloutMode `json:"rollout,omitempty"`
 }
 
 // WorkerAssignmentEndpoint is a single endpoint this worker works for, including the info about the

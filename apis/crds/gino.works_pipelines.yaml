@@ -54,6 +54,15 @@ spec:
               collection:
                 description: Collection defines how to collect things for this Pipeline.
                 properties:
+                  rollout:
+                    default: paced
+                    description: |-
+                      Rollout determines how the worker deployments get rolled out -- either paced by a limiter
+                      or immediately pushed as fast as the global limiter allows.
+                    enum:
+                    - paced
+                    - immediate
+                    type: string
                   workers:
                     description: Workers holds configurations for the workers in this
                       CollectionSpec.

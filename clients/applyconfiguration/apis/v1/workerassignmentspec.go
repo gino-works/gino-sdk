@@ -31,6 +31,9 @@ type WorkerAssignmentSpecApplyConfiguration struct {
 	InputSets map[string][]apisv1.AssignedInput `json:"inputSets,omitempty"`
 	// Endpoints hold the endpoint info required for the worker to work.
 	Endpoints []WorkerAssignmentEndpointApplyConfiguration `json:"endpoints,omitempty"`
+	// Rollout determines how the worker deployments get rolled out -- either paced by a limiter
+	// or immediately pushed as fast as the global limiter allows.
+	Rollout *apisv1.RolloutMode `json:"rollout,omitempty"`
 }
 
 // WorkerAssignmentSpecApplyConfiguration constructs a declarative configuration of the WorkerAssignmentSpec type for use with
@@ -111,5 +114,13 @@ func (b *WorkerAssignmentSpecApplyConfiguration) WithEndpoints(values ...*Worker
 		}
 		b.Endpoints = append(b.Endpoints, *values[i])
 	}
+	return b
+}
+
+// WithRollout sets the Rollout field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the Rollout field is set to the value of the last call.
+func (b *WorkerAssignmentSpecApplyConfiguration) WithRollout(value apisv1.RolloutMode) *WorkerAssignmentSpecApplyConfiguration {
+	b.Rollout = &value
 	return b
 }

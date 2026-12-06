@@ -4,6 +4,11 @@ package v1
 type CollectionSpec struct {
 	// Workers holds configurations for the workers in this CollectionSpec.
 	Workers CollectionWorkers `json:"workers"`
+	// Rollout determines how the worker deployments get rolled out -- either paced by a limiter
+	// or immediately pushed as fast as the global limiter allows.
+	// +kubebuilder:default=paced
+	// +optional
+	Rollout RolloutMode `json:"rollout,omitempty"`
 }
 
 // CollectionWorkers holds configuration data (including if the worker should be enabled) about

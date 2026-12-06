@@ -2,6 +2,10 @@
 
 package v1
 
+import (
+	apisv1 "github.com/gino-works/gino-sdk/apis/v1"
+)
+
 // CollectionSpecApplyConfiguration represents a declarative configuration of the CollectionSpec type for use
 // with apply.
 //
@@ -9,6 +13,9 @@ package v1
 type CollectionSpecApplyConfiguration struct {
 	// Workers holds configurations for the workers in this CollectionSpec.
 	Workers *CollectionWorkersApplyConfiguration `json:"workers,omitempty"`
+	// Rollout determines how the worker deployments get rolled out -- either paced by a limiter
+	// or immediately pushed as fast as the global limiter allows.
+	Rollout *apisv1.RolloutMode `json:"rollout,omitempty"`
 }
 
 // CollectionSpecApplyConfiguration constructs a declarative configuration of the CollectionSpec type for use with
@@ -22,5 +29,13 @@ func CollectionSpec() *CollectionSpecApplyConfiguration {
 // If called multiple times, the Workers field is set to the value of the last call.
 func (b *CollectionSpecApplyConfiguration) WithWorkers(value *CollectionWorkersApplyConfiguration) *CollectionSpecApplyConfiguration {
 	b.Workers = value
+	return b
+}
+
+// WithRollout sets the Rollout field in the declarative configuration to the given value
+// and returns the receiver, so that objects can be built by chaining "With" function invocations.
+// If called multiple times, the Rollout field is set to the value of the last call.
+func (b *CollectionSpecApplyConfiguration) WithRollout(value apisv1.RolloutMode) *CollectionSpecApplyConfiguration {
+	b.Rollout = &value
 	return b
 }
