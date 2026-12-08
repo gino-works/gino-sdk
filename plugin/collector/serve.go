@@ -84,7 +84,10 @@ func Run(
 
 	_ = os.Chmod(ginosdkconstants.GinoPluginSocketPath, ginosdkconstants.GinoPluginSocketPerms)
 
-	srv := grpc.NewServer()
+	srv := grpc.NewServer(
+		grpc.MaxRecvMsgSize(ginosdkconstants.GinoPluginMaxMessageSize),
+		grpc.MaxSendMsgSize(ginosdkconstants.GinoPluginMaxMessageSize),
+	)
 	ginosdkpluginv1.RegisterPluginServiceServer(srv, s)
 	ginosdkpluginv1.RegisterCollectorServiceServer(srv, s)
 

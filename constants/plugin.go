@@ -17,4 +17,10 @@ const (
 	// applies it however its runtime can (go plugins on this sdk: see plugin/memlimit). Unset when
 	// the worker has no memory limit.
 	GinoPluginMemoryLimitEnv = "GINO_PLUGIN_MEMORY_LIMIT"
+
+	// GinoPluginMaxMessageSize is max size for the grpc session. should never ever be this big,
+	// and obviously any message this big would fail at the message queue, but loaders for example
+	// can have more than one message being passed from the client so just make it big since it
+	// hurts nothing anyway.
+	GinoPluginMaxMessageSize = 32 << 20
 )

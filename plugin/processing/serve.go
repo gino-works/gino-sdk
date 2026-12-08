@@ -30,7 +30,10 @@ func Serve(
 
 	_ = os.Chmod(ginosdkconstants.GinoPluginSocketPath, ginosdkconstants.GinoPluginSocketPerms)
 
-	srv := grpc.NewServer()
+	srv := grpc.NewServer(
+		grpc.MaxRecvMsgSize(ginosdkconstants.GinoPluginMaxMessageSize),
+		grpc.MaxSendMsgSize(ginosdkconstants.GinoPluginMaxMessageSize),
+	)
 	registerF(srv)
 
 	go func() {
