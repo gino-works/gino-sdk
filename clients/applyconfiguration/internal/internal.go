@@ -1454,6 +1454,7 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: message
       type:
         scalar: string
+      default: ""
     - name: observedGeneration
       type:
         scalar: numeric
